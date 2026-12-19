@@ -340,7 +340,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <div className="flex items-center gap-2 text-[11.5px] text-slate-300">
                   <Clock className="h-3.5 w-3.5 text-amber-300 shrink-0" />
-                  <span>Outreach schedule: 08:00–13:30 CST (05:00–10:30 PKT)</span>
+                  <span>Fast WhatsApp onboarding · Setup tailored to your field</span>
                 </div>
               </div>
             </div>
@@ -742,7 +742,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Target provinces, number of Gmail accounts, or questions..."
+                  placeholder="Target provinces, preferred universities, or questions..."
                   className="w-full rounded-xl border border-zinc-200 bg-zinc-50/70 px-4 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 transition focus:border-zinc-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 resize-none"
                 />
               </div>

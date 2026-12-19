@@ -135,24 +135,24 @@ type CompareMode = 'both' | 'generic' | 'scout';
 
 const COMPARE_ROWS = [
   {
-    topic: 'Research Papers',
-    generic: 'No reference to the professor’s recent lab publications',
-    scout: 'Cites verified 2024–2026 OpenAlex publications directly',
+    topic: 'Research Relevance',
+    generic: 'Sent blindly without checking the professor’s lab focus',
+    scout: 'Matched strictly to supervisors working in your field',
   },
   {
     topic: 'Personalization',
-    generic: 'Identical template pasted to dozens of departments',
-    scout: 'Unique draft matched to cosine alignment (0.50+ fit)',
+    generic: 'Same copy-pasted template sent across departments',
+    scout: 'Every email written individually around your strengths',
   },
   {
-    topic: 'Hidden Emails',
-    generic: 'Misses faculty email addresses displayed inside PNG images',
-    scout: 'Rescues hidden PNG emails across all provinces in China',
+    topic: 'Delivery & Timing',
+    generic: 'Sent at random hours with inconsistent follow-ups',
+    scout: 'Delivered cleanly during academic office hours with CV',
   },
   {
-    topic: 'Timing & Safety',
-    generic: 'Manual tracking causes missed Day-7 follow-ups & over-emailing',
-    scout: 'Sent 08:00–13:30 CST · Max 3/dept · Auto-paused on reply',
+    topic: 'Reply Safety',
+    generic: 'Manual tracking risks awkward repeat emails',
+    scout: 'Auto-pauses immediately the moment a professor replies',
   },
 ];
 
@@ -204,16 +204,16 @@ const ComparisonShowcase: React.FC = () => {
           <span className="inline-block rounded-md bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
             Scholar Scout Research Letter
           </span>
-          <span className="rounded-md border border-emerald-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-emerald-800 tabular-nums">
-            0.843 Match · 08:15 CST
+          <span className="rounded-md border border-emerald-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+            High Alignment · Timed Send
           </span>
         </div>
         <h3 className="text-lg sm:text-xl font-bold text-zinc-950 leading-snug">
-          &ldquo;2027 CSC PhD: Battery Digital Twins &amp; Fast-Charging Control&rdquo;
+          &ldquo;2027 CSC PhD Inquiry: Tailored to Your Lab’s Research Direction&rdquo;
         </h3>
         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
-          Every letter is tailored around the supervisor’s verified 2024–2026 research papers,
-          checked for surname accuracy, paired with your 2-page CV, and sent on China time.
+          Every letter is written individually around the professor’s research focus, paired with
+          your academic CV, and scheduled cleanly for academic office hours.
         </p>
       </div>
 

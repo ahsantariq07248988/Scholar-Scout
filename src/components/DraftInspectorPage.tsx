@@ -6,10 +6,10 @@ import {
   useMotionValueEvent,
   useSpring,
 } from 'framer-motion';
-import { ArrowLeftRight, Check, Lock, Mail } from 'lucide-react';
-import { DRAFT_SAMPLES } from '../data/projectData';
+import { Check, Lock, Mail } from 'lucide-react';
+import { OUTREACH_TRACKS } from '../data/projectData';
 
-type BlockId = 'opening' | 'citation' | 'synergy' | 'closing';
+type BlockId = 'opening' | 'research' | 'synergy' | 'closing';
 
 const STRUCTURE_BLOCKS: {
   id: BlockId;
@@ -23,62 +23,57 @@ const STRUCTURE_BLOCKS: {
   {
     id: 'opening',
     num: '01',
-    label: 'Salutation & Opening',
-    sourceLabel: 'Salutation Check',
+    label: 'Personalized Opening',
+    sourceLabel: 'Supervisor Match',
     shareClass: 'flex-[1.1]',
     widths: ['w-2/5', 'w-11/12'],
-    note: 'Verified surname greeting referencing the professor’s lab focus.',
+    note: 'Addressed accurately to the matched professor and their department.',
   },
   {
-    id: 'citation',
+    id: 'research',
     num: '02',
-    label: '2024–2026 Paper Citation',
-    sourceLabel: 'OpenAlex Papers',
+    label: 'Lab & Research Context',
+    sourceLabel: 'Matched Focus',
     shareClass: 'flex-[2]',
     widths: ['w-full', 'w-5/6', 'w-2/3'],
-    note: 'Mentions recent OpenAlex publication findings directly in context.',
+    note: 'Shows genuine familiarity with the supervisor’s current academic direction.',
   },
   {
     id: 'synergy',
     num: '03',
     label: 'Research Synergy Bridge',
-    sourceLabel: 'Cosine Alignment',
+    sourceLabel: 'Profile Fit',
     shareClass: 'flex-[2.2]',
     widths: ['w-11/12', 'w-full', 'w-3/4'],
-    note: 'Connects your exact methods and projects to their ongoing direction.',
+    note: 'Connects your exact skills and thesis work to their ongoing projects.',
   },
   {
     id: 'closing',
     num: '04',
-    label: 'CV & Interview Request',
-    sourceLabel: '2-Page CV Queue',
+    label: 'CV & Supervision Request',
+    sourceLabel: 'Ready to Send',
     shareClass: 'flex-[1.1]',
     widths: ['w-4/5', 'w-1/2'],
-    note: 'Concise closing with 2-page Academic CV attached for CSC supervision.',
+    note: 'Concise closing with your academic CV attached cleanly for review.',
   },
 ];
 
 interface RollingNumberProps {
   value: number;
-  decimals?: number;
   suffix?: string;
 }
 
-const RollingNumber: React.FC<RollingNumberProps> = ({
-  value,
-  decimals = 0,
-  suffix = '',
-}) => {
+const RollingNumber: React.FC<RollingNumberProps> = ({ value, suffix = '' }) => {
   const mv = useMotionValue(value);
   const spring = useSpring(mv, { stiffness: 260, damping: 28, restDelta: 0.001 });
-  const [display, setDisplay] = useState(value.toFixed(decimals));
+  const [display, setDisplay] = useState(String(value));
 
   useEffect(() => {
     mv.set(value);
   }, [value, mv]);
 
   useMotionValueEvent(spring, 'change', (latest) => {
-    setDisplay(latest.toFixed(decimals));
+    setDisplay(String(Math.round(latest)));
   });
 
   return (
@@ -90,22 +85,15 @@ const RollingNumber: React.FC<RollingNumberProps> = ({
 };
 
 export const DraftInspectorPage: React.FC = () => {
-  const [profIdx, setProfIdx] = useState(0);
+  const [trackIdx, setTrackIdx] = useState(0);
   const [angleIdx, setAngleIdx] = useState(0);
-  const [swappedSurname, setSwappedSurname] = useState(false);
-  const [activeBlock, setActiveBlock] = useState<BlockId>('citation');
+  const [activeBlock, setActiveBlock] = useState<BlockId>('research');
   const [queuedMap, setQueuedMap] = useState<Record<string, boolean>>({});
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const currentProf = DRAFT_SAMPLES[profIdx];
-  const currentAngle = currentProf.angles[angleIdx] ?? currentProf.angles[0];
-  const cosineRatio = parseFloat(currentProf.cosine);
-  const cosinePct = Math.round(cosineRatio * 100);
-  const isQueued = Boolean(queuedMap[currentProf.id]);
-
-  const greetingText = swappedSurname
-    ? currentProf.swappedGreeting.replace(',', '')
-    : currentProf.surnameGreeting.replace(',', '');
+  const currentTrack = OUTREACH_TRACKS[trackIdx];
+  const currentAngle = currentTrack.angles[angleIdx] ?? currentTrack.angles[0];
+  const isQueued = Boolean(queuedMap[currentTrack.id]);
 
   const currentBlockInfo =
     STRUCTURE_BLOCKS.find((b) => b.id === activeBlock) ?? STRUCTURE_BLOCKS[0];
@@ -130,7 +118,7 @@ export const DraftInspectorPage: React.FC = () => {
         } as React.CSSProperties
       }
     >
-      {/* Subtle GPU Pointer-Tracked Surface Light (Zero Re-renders) */}
+      {/* Subtle GPU Pointer-Tracked Surface Light */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 group-hover/inspector:opacity-100 transition-opacity duration-500"
@@ -140,114 +128,91 @@ export const DraftInspectorPage: React.FC = () => {
         }}
       />
 
-      {/* Top Bar with Shared-Element layoutId Professor Switcher */}
+      {/* Top Bar with Shared-Element layoutId Track Switcher */}
       <div className="relative z-10 border-b border-white/10 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <span className="rounded bg-white px-2 py-0.5 text-[10px] font-bold text-zinc-950 tabular-nums">
             01 / 05
           </span>
           <span className="text-sm font-semibold text-white">
-            Outreach Queue &amp; Draft Inspector
+            Tailored Outreach Preview
           </span>
           <span className="hidden xl:inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-slate-300">
-            {currentProf.tier} · {currentProf.agencyCode}
+            {currentTrack.universityType}
           </span>
         </div>
 
         <div className="flex flex-wrap sm:inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] p-1 w-full sm:w-auto">
-          {DRAFT_SAMPLES.map((prof, idx) => {
-            const active = profIdx === idx;
+          {OUTREACH_TRACKS.map((track, idx) => {
+            const active = trackIdx === idx;
             return (
               <button
-                key={prof.id}
+                key={track.id}
                 type="button"
                 onClick={() => {
-                  setProfIdx(idx);
+                  setTrackIdx(idx);
                   setAngleIdx(0);
-                  setSwappedSurname(false);
                 }}
-                className={`relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`relative flex-1 sm:flex-none rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   active ? 'text-zinc-950' : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
-                    layoutId="inspector-prof-pill"
+                    layoutId="inspector-track-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     className="absolute inset-0 rounded-md bg-white"
                   />
                 )}
-                <span className="relative z-10">{prof.professorFull}</span>
+                <span className="relative z-10">{track.label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Main Inspector Workspace */}
+      {/* Main Workspace */}
       <div className="relative z-10 p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Metadata Rail (Bidirectionally Linked to Blueprint Layers) */}
+        {/* Left Outcome Rail */}
         <div className="lg:col-span-5 space-y-3.5">
-          {/* 01 -> Salutation Roll Check */}
+          {/* 01 -> Target Supervisor */}
           <div
             onMouseEnter={() => setActiveBlock('opening')}
             onClick={() => setActiveBlock('opening')}
-            className={`rounded-xl border p-4 flex items-center justify-between gap-3 transition-all duration-300 cursor-pointer ${
+            className={`rounded-xl border p-4 transition-all duration-300 cursor-pointer ${
               activeBlock === 'opening'
                 ? 'border-amber-300/70 bg-amber-400/15 shadow-[0_0_0_1px_rgba(252,211,77,0.22)]'
                 : 'border-amber-400/20 bg-amber-400/[0.07] opacity-80 hover:opacity-100'
             }`}
           >
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 truncate">
-                  Salutation Check · {currentProf.university}
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 truncate">
+                Target Match · {currentTrack.discipline}
+              </span>
+              {activeBlock === 'opening' && (
+                <span className="rounded bg-amber-300/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-200 shrink-0">
+                  01
                 </span>
-                {activeBlock === 'opening' && (
-                  <span className="rounded bg-amber-300/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-200 shrink-0">
-                    01
-                  </span>
-                )}
-              </div>
-              <div className="relative h-7 overflow-hidden mt-0.5">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${currentProf.id}-${swappedSurname ? 'swap' : 'std'}`}
-                    initial={{ y: 14, opacity: 0, filter: 'blur(4px)' }}
-                    animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-                    exit={{ y: -14, opacity: 0, filter: 'blur(4px)' }}
-                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-base font-bold text-white"
-                  >
-                    {greetingText}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-              <div className="text-xs text-slate-300 truncate">{currentProf.email}</div>
+              )}
             </div>
-
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveBlock('opening');
-                setSwappedSurname((s) => !s);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-300 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-amber-200 transition cursor-pointer shrink-0"
-            >
-              <motion.span
-                animate={{ rotate: swappedSurname ? 180 : 0 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                className="inline-flex"
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentTrack.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+                className="mt-1 space-y-0.5"
               >
-                <ArrowLeftRight className="h-3.5 w-3.5" />
-              </motion.span>
-              Swap
-            </motion.button>
+                <div className="text-sm sm:text-base font-bold text-white">
+                  {currentTrack.recipientLabel}
+                </div>
+                <div className="text-xs text-slate-300">{currentTrack.universityType}</div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* 03 -> Animated Radial SVG Match Gauge */}
+          {/* 03 -> Animated Radial SVG Fit Gauge */}
           <div
             onMouseEnter={() => setActiveBlock('synergy')}
             onClick={() => setActiveBlock('synergy')}
@@ -276,21 +241,18 @@ export const DraftInspectorPage: React.FC = () => {
                   strokeWidth="4.5"
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
-                  animate={{ pathLength: cosineRatio }}
+                  animate={{ pathLength: currentTrack.fitScore / 100 }}
                   transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                 />
               </svg>
               <span className="absolute text-xs font-bold text-white">
-                <RollingNumber value={cosinePct} suffix="%" />
+                <RollingNumber value={currentTrack.fitScore} suffix="%" />
               </span>
             </div>
 
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2 text-xs">
-                <span className="font-semibold text-white">Research Alignment</span>
-                <span className="text-emerald-300 font-semibold">
-                  <RollingNumber value={cosineRatio} decimals={3} />
-                </span>
+                <span className="font-semibold text-white">Profile Fit</span>
                 {activeBlock === 'synergy' && (
                   <span className="rounded bg-emerald-400/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-200 shrink-0">
                     03
@@ -299,30 +261,30 @@ export const DraftInspectorPage: React.FC = () => {
               </div>
               <AnimatePresence mode="wait">
                 <motion.p
-                  key={currentProf.id}
+                  key={currentTrack.id}
                   initial={{ opacity: 0, filter: 'blur(4px)' }}
                   animate={{ opacity: 1, filter: 'blur(0px)' }}
                   exit={{ opacity: 0, filter: 'blur(4px)' }}
                   transition={{ duration: 0.25 }}
                   className="text-xs text-slate-300 leading-relaxed line-clamp-3"
                 >
-                  {currentProf.synergyBridge}
+                  {currentTrack.focusHighlight}
                 </motion.p>
               </AnimatePresence>
             </div>
           </div>
 
-          {/* 02 -> OpenAlex Papers Linked to Citation Block */}
+          {/* 02 -> Key Quality Guarantees */}
           <div
-            onMouseEnter={() => setActiveBlock('citation')}
-            onClick={() => setActiveBlock('citation')}
+            onMouseEnter={() => setActiveBlock('research')}
+            onClick={() => setActiveBlock('research')}
             className="space-y-2 cursor-pointer"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Cited OpenAlex Papers (2024–2026)
+                Quality Checks Applied
               </div>
-              {activeBlock === 'citation' && (
+              {activeBlock === 'research' && (
                 <span className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                   Linked 02
                 </span>
@@ -331,53 +293,47 @@ export const DraftInspectorPage: React.FC = () => {
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={currentProf.id}
+                key={currentTrack.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.25 }}
                 className="space-y-2"
               >
-                {currentProf.papers.map((paper, idx) => (
+                {currentTrack.summaryPoints.map((point, idx) => (
                   <motion.div
-                    key={paper.title}
+                    key={point}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.06, duration: 0.28 }}
-                    className={`rounded-xl border p-3.5 transition-all duration-300 ${
-                      activeBlock === 'citation'
-                        ? 'border-white/35 bg-white/[0.09] shadow-[0_0_0_1px_rgba(255,255,255,0.12)]'
-                        : 'border-white/10 bg-white/[0.035] opacity-75 hover:opacity-100'
+                    transition={{ delay: idx * 0.05, duration: 0.25 }}
+                    className={`rounded-xl border p-3 flex items-start gap-2.5 text-xs transition-all duration-300 ${
+                      activeBlock === 'research'
+                        ? 'border-white/35 bg-white/[0.09] text-white'
+                        : 'border-white/10 bg-white/[0.035] text-slate-300 opacity-75 hover:opacity-100'
                     }`}
                   >
-                    <div className="text-xs font-medium text-white leading-snug line-clamp-2">
-                      ({paper.year}) {paper.title}
-                    </div>
-                    <div className="text-[11px] text-amber-300/90 mt-1">{paper.venue}</div>
+                    <Check className="h-3.5 w-3.5 text-emerald-400 mt-0.5 shrink-0" />
+                    <span className="leading-snug">{point}</span>
                   </motion.div>
                 ))}
               </motion.div>
             </AnimatePresence>
           </div>
-
-          <div className="text-[11px] text-slate-400 pt-0.5">
-            {currentProf.department} · Hover any source or draft layer to trace linkage
-          </div>
         </div>
 
-        {/* Right Crisp White Paper Inspector (Body 100% Redacted with Interactive X-Ray Blueprint) */}
+        {/* Right Crisp White Paper Preview (Body 100% Redacted) */}
         <div className="lg:col-span-7 rounded-xl bg-white text-zinc-900 p-5 sm:p-6 shadow-2xl space-y-4">
-          {/* Pitch Angle Segmented Control with Shared layoutId */}
+          {/* Pitch Angle Segmented Control */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
             <span className="text-xs font-semibold text-zinc-500">
-              Pitch Angle ·{' '}
+              Outreach Angle ·{' '}
               <strong className="text-zinc-900">
                 <RollingNumber value={currentAngle.wordCount} /> words
               </strong>
             </span>
 
             <div className="flex flex-wrap gap-1 rounded-lg bg-zinc-100 p-1">
-              {currentProf.angles.map((ang, idx) => {
+              {currentTrack.angles.map((ang, idx) => {
                 const active = angleIdx === idx;
                 return (
                   <button
@@ -402,10 +358,10 @@ export const DraftInspectorPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Subject Line with Blur Cross-Fade */}
+          {/* Subject Line */}
           <div>
             <div className="text-[11px] font-medium text-zinc-500 mb-1">
-              Generated Subject Line
+              Tailored Subject Line
             </div>
             <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 overflow-hidden">
               <AnimatePresence mode="wait">
@@ -423,11 +379,11 @@ export const DraftInspectorPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Interactive Redacted Blueprint (Body Hidden, Live Structural Anatomy Bar) */}
+          {/* Interactive Redacted Letter Blueprint */}
           <div className="rounded-xl border border-zinc-200 bg-[#FAFBFD] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-zinc-900">
-                Letter Blueprint: Trace each layer
+                Letter Structure: Trace each layer
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-zinc-600">
                 <Lock className="h-3 w-3 text-zinc-500" />
@@ -435,7 +391,6 @@ export const DraftInspectorPage: React.FC = () => {
               </span>
             </div>
 
-            {/* Proportional Segment Anatomy Rail */}
             <div className="flex items-center gap-1" role="tablist" aria-label="Letter structure">
               {STRUCTURE_BLOCKS.map((block) => {
                 const isActive = activeBlock === block.id;
@@ -456,7 +411,6 @@ export const DraftInspectorPage: React.FC = () => {
               })}
             </div>
 
-            {/* Stacked Focus Blueprint Rows */}
             <div className="space-y-1.5">
               {STRUCTURE_BLOCKS.map((block) => {
                 const isActive = activeBlock === block.id;
@@ -480,7 +434,7 @@ export const DraftInspectorPage: React.FC = () => {
                           className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-zinc-950"
                         />
                         <motion.span
-                          key={`${currentProf.id}-${block.id}-scan`}
+                          key={`${currentTrack.id}-${block.id}-scan`}
                           aria-hidden="true"
                           initial={{ x: '-100%', opacity: 0.7 }}
                           animate={{ x: '220%', opacity: 0 }}
@@ -500,20 +454,13 @@ export const DraftInspectorPage: React.FC = () => {
                         </span>
                       </div>
 
-                      {block.id === 'opening' ? (
-                        <span className="text-[11px] font-medium text-zinc-500 shrink-0">
-                          {greetingText}
+                      {isActive && (
+                        <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 shrink-0">
+                          {block.sourceLabel}
                         </span>
-                      ) : (
-                        isActive && (
-                          <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 shrink-0">
-                            {block.sourceLabel}
-                          </span>
-                        )
                       )}
                     </div>
 
-                    {/* Clean tactile redacted lines */}
                     <div className="mt-1.5 space-y-1 pl-5">
                       {block.widths.map((w, i) => (
                         <div
@@ -529,7 +476,6 @@ export const DraftInspectorPage: React.FC = () => {
               })}
             </div>
 
-            {/* Live Active Layer Explanation */}
             <div className="border-t border-zinc-200 pt-2.5 min-h-[26px]">
               <AnimatePresence mode="wait">
                 <motion.p
@@ -547,15 +493,15 @@ export const DraftInspectorPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Day-7 Status Strip (No Raw Follow-up Text) */}
+          {/* Reply Protection Strip */}
           <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-emerald-900">
-              Day-7 Same-Thread Follow-Up Enabled
+              Smart Follow-Up &amp; Reply Protection
             </span>
-            <span className="text-emerald-700">Auto-skipped if professor replies</span>
+            <span className="text-emerald-700">Auto-paused when professor replies</span>
           </div>
 
-          {/* 04 -> Interactive Queue Toggle Footer (Linked to Closing Layer) */}
+          {/* Interactive Queue Toggle Footer */}
           <div
             onMouseEnter={() => setActiveBlock('closing')}
             className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border p-2.5 text-xs transition-all duration-300 ${
@@ -565,7 +511,7 @@ export const DraftInspectorPage: React.FC = () => {
             }`}
           >
             <div className="flex items-center gap-2 pl-1">
-              <span className="text-zinc-500">Sender: {currentProf.senderAccount}</span>
+              <span className="text-zinc-500">Academic CV attached cleanly</span>
               {activeBlock === 'closing' && (
                 <span className="rounded bg-zinc-200/80 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-zinc-700">
                   Linked 04
@@ -579,7 +525,7 @@ export const DraftInspectorPage: React.FC = () => {
               onClick={() =>
                 setQueuedMap((prev) => ({
                   ...prev,
-                  [currentProf.id]: !prev[currentProf.id],
+                  [currentTrack.id]: !prev[currentTrack.id],
                 }))
               }
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
@@ -598,7 +544,7 @@ export const DraftInspectorPage: React.FC = () => {
                     className="inline-flex items-center gap-1.5"
                   >
                     <Check className="h-3.5 w-3.5" />
-                    Queued for 08:15 CST
+                    Queued for Delivery
                   </motion.span>
                 ) : (
                   <motion.span
@@ -609,7 +555,7 @@ export const DraftInspectorPage: React.FC = () => {
                     className="inline-flex items-center gap-1.5"
                   >
                     <Mail className="h-3.5 w-3.5" />
-                    Approve &amp; Queue (+2-Page CV)
+                    Approve &amp; Queue
                   </motion.span>
                 )}
               </AnimatePresence>

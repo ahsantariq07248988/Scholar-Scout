@@ -314,10 +314,10 @@ export const PipelineScrollShowcase: React.FC = () => {
               <div className="flex items-center justify-between gap-4 shrink-0">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-                    Phase II · Literature, Drafting &amp; Morning Delivery
+                    Phase II · Tailored Drafting &amp; Delivery
                   </span>
                   <h3 className="text-lg font-bold text-zinc-950 tracking-tight leading-snug">
-                    Tailor every letter around 2024–2026 papers &amp; deliver on China time
+                    Send individualized outreach &amp; protect every reply
                   </h3>
                 </div>
                 <div className="flex items-center gap-3 w-56 shrink-0">
@@ -394,7 +394,7 @@ export const PipelineScrollShowcase: React.FC = () => {
 
           <div className="space-y-3">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-              Phase II · Stages 04–06 (Personalization &amp; Delivery)
+              Phase II · Stages 04–06 (Drafting &amp; Delivery)
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               {STAGE_PAIR_TWO.map((stage, i) => (

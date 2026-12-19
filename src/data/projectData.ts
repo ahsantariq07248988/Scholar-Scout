@@ -24,242 +24,163 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   {
     id: 1,
     stepNumber: 'Step 01',
-    title: 'All-China University Discovery & Smart Filters',
-    subtitle: 'Every CSC-eligible university across China, filterable to your goals',
+    title: 'Nationwide Targeting',
+    subtitle: 'All CSC-eligible universities across China',
     description:
-      'Scholar Scout searches universities across all provinces in China, not just one or two cities. Whenever you want to narrow things down, you can filter by university tier (C9, Double First-Class, Tier-1, Tier-2), province, or academic department.',
+      'Covers universities across every province in China, with optional filters whenever you want to narrow by city, tier, or department.',
     highlights: [
-      'Covers 158+ Chinese universities with expandable rosters across every province',
-      'Optional filters by province, university tier, or your exact discipline',
-      'Locates official university department pages and faculty directories automatically',
+      'Nationwide coverage across all provinces',
+      'Optional filters by tier, city, or major',
     ],
-    statLabel: 'Geographic Scope',
+    statLabel: 'Reach',
     statValue: 'All of China',
   },
   {
     id: 2,
     stepNumber: 'Step 02',
-    title: 'Faculty Extraction & Hidden Image Email Rescue',
-    subtitle: 'Finds supervisor contacts even when masked inside images',
+    title: 'Supervisor Discovery',
+    subtitle: 'Verified faculty contacts in your exact field',
     description:
-      'Extracts professor names, titles, and academic profiles across department directories. When Chinese university websites display faculty email addresses inside PNG images instead of text, Scholar Scout rescues them automatically.',
+      'Identifies active supervisors in relevant university departments and prepares clean, verified outreach lists.',
     highlights: [
-      '2,978+ supervisor profiles extracted cleanly in live operation',
-      'Dedicated rescue pipeline extracts emails hidden inside faculty page images',
-      'Verifies email readiness before moving any professor into outreach',
+      'Targets active professors in your discipline',
+      'Verifies contact readiness before outreach',
     ],
-    statLabel: 'Profiles Extracted',
-    statValue: '2,978+',
+    statLabel: 'Discovery',
+    statValue: 'Verified Faculty',
   },
   {
     id: 3,
     stepNumber: 'Step 03',
-    title: 'Research Profile Alignment Check',
-    subtitle: 'Only reaches out to professors who match your field',
+    title: 'Research Alignment',
+    subtitle: 'Only reaches labs that fit your background',
     description:
-      'Compares your CV and research background against each supervisor’s work using semantic similarity (threshold 0.50 and above), ensuring you only contact labs genuinely aligned with your expertise.',
+      'Evaluates your CV and research interests against each supervisor’s focus so irrelevant departments are skipped automatically.',
     highlights: [
-      'Scores supervisor compatibility objectively before any email is drafted',
-      'Surfaces top matches reaching 82% to 85%+ research similarity',
-      'Protects your daily sending quota from irrelevant departments',
+      'Matches your profile to relevant labs',
+      'Prioritizes high-fit supervisors first',
     ],
-    statLabel: 'Match Threshold',
-    statValue: '0.50+ Fit',
+    statLabel: 'Precision',
+    statValue: 'High Fit Only',
   },
   {
     id: 4,
     stepNumber: 'Step 04',
-    title: 'Recent 2024–2026 Literature Reading',
-    subtitle: 'Reads each professor’s latest OpenAlex papers before writing',
+    title: 'Tailored Drafting',
+    subtitle: 'Individualized emails, never mass templates',
     description:
-      'Pulls each matched professor’s 2024–2026 research papers and abstracts from OpenAlex, identifying concrete connections between their current lab projects and your skills.',
+      'Every professor receives a unique letter connecting your skills to their lab’s research, paired cleanly with your academic CV.',
     highlights: [
-      'Retrieves verified recent publications and abstracts automatically',
-      'Builds a clear research synergy paragraph linking your background to their papers',
-      'Lets you inspect the cited papers side-by-side with the draft',
+      'Written individually for each supervisor',
+      'Academic CV attached automatically',
     ],
-    statLabel: 'Paper Window',
-    statValue: '2024 – 2026',
+    statLabel: 'Outreach Style',
+    statValue: '100% Custom',
   },
   {
     id: 5,
     stepNumber: 'Step 05',
-    title: 'Individualized Letters & Department Safety Cap',
-    subtitle: 'Every email is written uniquely, never copy-pasted',
+    title: 'Timed Delivery',
+    subtitle: 'Delivered cleanly during local office hours',
     description:
-      'Writes an individualized subject line and email body referencing the professor’s own work, attaches your two-page academic CV, verifies surname salutations, and caps outreach at three professors per department.',
+      'Sends outreach smoothly at an appropriate academic pace and timing so your emails arrive when supervisors check their inbox.',
     highlights: [
-      'Every professor receives an original, paper-grounded letter',
-      'Enforces a strict maximum of 3 professors per department to avoid spamming',
-      'Includes instant surname check and multiple pitch angles per applicant',
+      'Natural pacing to protect deliverability',
+      'Timed for destination academic hours',
     ],
-    statLabel: 'Department Limit',
-    statValue: 'Max 3 / Dept',
+    statLabel: 'Scheduling',
+    statValue: 'Office Hours',
   },
   {
     id: 6,
     stepNumber: 'Step 06',
-    title: 'China Morning Delivery & Automatic Follow-Up',
-    subtitle: 'Sends while you sleep and pauses instantly when a professor replies',
+    title: 'Reply Protection',
+    subtitle: 'Follow-ups stop the moment a professor replies',
     description:
-      'Connects up to five Gmail accounts with safe natural delays during China’s morning office hours (08:00–13:30 CST / 05:00–10:30 PKT). Automatically monitors replies so follow-ups stop the moment a supervisor writes back.',
+      'Monitors responses continuously, sends a polite reminder only when needed, and protects replied threads immediately.',
     highlights: [
-      'Up to 70 targeted emails per day across 5 Gmail sender accounts',
-      'Evening auto-refill keeps tomorrow’s morning queue ready overnight',
-      'Sends one polite follow-up after 7 days only if no reply has arrived',
+      'Polite follow-up only if no reply arrives',
+      'Instant auto-pause on every response',
     ],
-    statLabel: 'Daily Capacity',
-    statValue: '70 / Day',
+    statLabel: 'Safety',
+    statValue: 'Auto-Paused',
   },
 ];
 
-export const FUNNEL_METRICS = [
-  { label: 'Matched Supervisors', value: 103, sub: 'Verified research fit' },
-  { label: 'Ready in Queue', value: 110, sub: 'Approved for morning send' },
-  { label: 'Held by Dept Cap', value: 635, sub: 'Max 3 per department rule' },
-  { label: 'Image Emails Rescued', value: 1530, sub: 'Recovered from PNGs' },
-  { label: 'Emails Delivered', value: 229, sub: 'Tracked for 7-day reply' },
-  { label: 'Followed Up', value: 4, sub: 'Day-7 same-thread note' },
-  { label: 'Professor Replies', value: 4, sub: 'Protected from follow-up' },
-];
-
-export interface DraftSample {
+export interface OutreachTrack {
   id: string;
-  university: string;
-  regionLabel: string;
-  tier: string;
-  agencyCode: string;
-  department: string;
-  professorFull: string;
-  surnameGreeting: string;
-  swappedGreeting: string;
-  email: string;
-  cosine: string;
-  senderAccount: string;
-  researchSummary: string;
-  synergyBridge: string;
-  papers: { year: number; title: string; venue: string }[];
+  label: string;
+  universityType: string;
+  discipline: string;
+  recipientLabel: string;
+  fitScore: number;
+  summaryPoints: string[];
+  focusHighlight: string;
   angles: {
     name: string;
     subject: string;
     wordCount: number;
-    body: string;
   }[];
-  followUpPreview: string;
 }
 
-export const DRAFT_SAMPLES: DraftSample[] = [
+export const OUTREACH_TRACKS: OutreachTrack[] = [
   {
-    id: 'zhao',
-    university: 'Wuhan University of Technology',
-    regionLabel: 'Hubei Province (Optional Filter)',
-    tier: 'Tier 1 University',
-    agencyCode: 'CSC Agency 10497',
-    department: 'Vehicle & Energy Engineering',
-    professorFull: 'Prof. Dongqi Zhao',
-    surnameGreeting: 'Dear Prof. Zhao,',
-    swappedGreeting: 'Dear Prof. Dongqi,',
-    email: 'dongqi_zhao@whut.edu.cn',
-    cosine: '0.843',
-    senderAccount: 'Sender Account 1 (Gmail OAuth)',
-    researchSummary:
-      'Specializes in energy storage systems, battery management, and electrochemical modeling, focusing on the safety and longevity of lithium-ion battery systems.',
-    synergyBridge:
-      'Your research on physics-informed neural operators for fast-charging control and operando XRD inversion directly complements the professor’s work on electrochemical modeling and battery health monitoring.',
-    papers: [
-      {
-        year: 2026,
-        title:
-          'A Spatiotemporal Coupled Prediction Method for Multi-Energy Flows in Transportation Hubs Based on H3 Grid Representation and Heterogeneous Graph Attention-Transformer Networks',
-        venue: 'Artificial Intelligence & Emerging Technologies, 2026',
-      },
-      {
-        year: 2026,
-        title:
-          'Hybrid Health Indicator Based Fusion Ahead Degradation Prediction for Proton Exchange Membrane Fuel Cell',
-        venue: 'Artificial Intelligence & Emerging Technologies, 2026',
-      },
+    id: 'engineering',
+    label: 'Engineering & AI',
+    universityType: 'Tier-1 Research University · China',
+    discipline: 'Energy Systems & Intelligent Control',
+    recipientLabel: 'Matched Supervisor · Energy & Control Lab',
+    fitScore: 92,
+    focusHighlight:
+      'Connects your computational modeling and experimental background directly to the supervisor’s current lab direction.',
+    summaryPoints: [
+      'Lab focus aligned with your thesis & technical skills',
+      'Recent faculty research direction referenced in context',
+      'Department outreach volume kept strictly respectful',
     ],
     angles: [
       {
-        name: 'Angle 2: Battery Digital Twins & Fast-Charging',
-        subject: 'Prospective PhD Applicant (2027 CSC Scholarship): Battery Digital Twins and Fast-Charging Control',
-        wordCount: 222,
-        body: `I have been following your recent work on electrochemical modeling and health status monitoring for energy storage systems. Your research on robust parameter identification for SOFCs and multi-energy flow prediction is highly impressive, particularly in how you address complex nonlinear coupling in energy systems.
-
-My recent work utilizes a mass-conserving Fourier Neural Operator to achieve massive speedups over traditional DFN models, enabling real-time barrier-riding NMPC that reduces charging time by 21.7% while preventing lithium plating, alongside a Virtual Operando XRD framework for monitoring lattice strain.
-
-I am eager to contribute these computational and experimental capabilities to your group as a 2027 CSC Scholarship PhD candidate. Please find my 2-page Academic CV attached for your review.`,
+        name: 'Research Fit',
+        subject:
+          'Prospective PhD Applicant (2027 CSC Scholarship): Physics-Informed Energy & Control Systems',
+        wordCount: 210,
       },
       {
-        name: 'Angle 1: Multi-Energy AI & Fuel Cells',
-        subject: 'Prospective 2027 CSC PhD Candidate: Physics-Informed AI for Energy Storage & Degradation Modeling',
-        wordCount: 208,
-        body: `Your 2026 work on spatiotemporal multi-energy flow prediction and hybrid health indicator fusion for PEMFC degradation closely aligns with my computational modeling background.
-
-Combining physics-informed neural operators with experimental characterization allows accurate real-time diagnostics under complex operating constraints. I would be honored to discuss potential doctoral supervision under the 2027 Chinese Government Scholarship (CSC) in your laboratory.
-
-My 2-page CV and research portfolio are attached for your consideration, and I would gladly join a brief interview at your convenience.`,
+        name: 'Technical Focus',
+        subject:
+          '2027 CSC PhD Inquiry: Computational Modeling & Applied Diagnostics in Your Research Group',
+        wordCount: 195,
       },
     ],
-    followUpPreview:
-      'Dear Prof. Zhao, I hope this message finds you well. I wanted to kindly follow up on my note below regarding prospective 2027 CSC PhD supervision in battery modeling and energy storage systems. Please let me know if your group has availability for an initial discussion. Best regards.',
   },
   {
-    id: 'ma',
-    university: 'Nanjing University',
-    regionLabel: 'Jiangsu Province (Optional Filter)',
-    tier: 'C9 League University',
-    agencyCode: 'CSC Agency 10284',
-    department: 'Chemistry & Materials Science',
-    professorFull: 'Prof. Jing Ma',
-    surnameGreeting: 'Dear Prof. Ma,',
-    swappedGreeting: 'Dear Prof. Jing,',
-    email: 'majing@nju.edu.cn',
-    cosine: '0.822',
-    senderAccount: 'Sender Account 2 (Gmail OAuth)',
-    researchSummary:
-      'Focuses on computational materials science, AI for science, and energy materials using multi-scale modeling for energy storage and conversion applications.',
-    synergyBridge:
-      'Multi-scale computational modeling combined with AI-accelerated materials discovery directly bridges your research profile with Prof. Ma’s computational materials group.',
-    papers: [
-      {
-        year: 2026,
-        title:
-          'Multiscale Interface Engineering in Polyvinylidene Fluoride/Polyurethane Metafabric toward Compatible Modulation for Radar Stealth and Infrared Camouflage',
-        venue: 'ACS Applied Materials & Interfaces, 2026 (Cited 8)',
-      },
-      {
-        year: 2026,
-        title:
-          'Tremella-Inspired Wrinkled 1T-MoS2@BN for Efficient Thermal Management and Microwave Absorption',
-        venue: 'Advanced Functional Materials, 2026 (Cited 5)',
-      },
+    id: 'materials',
+    label: 'Chemistry & Materials',
+    universityType: 'C9 League University · China',
+    discipline: 'Computational & Functional Materials',
+    recipientLabel: 'Matched Supervisor · Advanced Materials Group',
+    fitScore: 89,
+    focusHighlight:
+      'Aligns your synthesis and characterization experience with the group’s ongoing functional materials projects.',
+    summaryPoints: [
+      'Matches your lab methods with active group topics',
+      'Tailored academic tone suited for top-tier supervisors',
+      'Academic CV paired cleanly for fast supervisor review',
     ],
     angles: [
       {
-        name: 'Angle 3: Physics-Informed Neural Operators',
-        subject: 'Prospective PhD Applicant (2027 CSC): Physics-Informed Neural Operators for Materials Chemistry',
+        name: 'Research Fit',
+        subject:
+          'Prospective PhD Applicant (2027 CSC): Multiscale Modeling & Functional Materials Design',
         wordCount: 205,
-        body: `I have been closely reading your group’s 2026 publications on multiscale interface engineering and 1T-MoS2@BN architectures for thermal management and functional materials design.
-
-My background bridges experimental characterization with physics-informed AI and multiscale modeling for energy conversion and functional materials. I am eager to apply these skills to your research group as a 2027 CSC PhD candidate.
-
-Please find my 2-page academic CV attached for your review. Thank you very much for your time and consideration.`,
       },
       {
-        name: 'Angle 4: Multiscale Energy Materials',
-        subject: '2027 CSC Scholarship PhD Inquiry: AI-Accelerated Multiscale Modeling of Functional Materials',
-        wordCount: 196,
-        body: `Your computational and multiscale work on functional interfaces and energy conversion materials at Nanjing University strongly resonates with my research direction.
-
-I would welcome the opportunity to contribute physics-informed machine learning and experimental analysis workflows to your ongoing projects under the 2027 CSC Scholarship program.
-
-My academic CV is attached, and I would be grateful for a chance to interview with your team.`,
+        name: 'Applied Lab Focus',
+        subject:
+          '2027 CSC Scholarship PhD Inquiry: Experimental & Computational Materials Collaboration',
+        wordCount: 190,
       },
     ],
-    followUpPreview:
-      'Dear Prof. Ma, following up briefly on my earlier email regarding 2027 CSC PhD opportunities in computational materials science and AI-assisted modeling. I would be grateful for any feedback or an interview slot when convenient. Warm regards.',
   },
 ];
 
@@ -276,42 +197,42 @@ export const CUSTOMIZATION_OPTIONS: CustomizationOption[] = [
     title: 'All-China Coverage with Smart Filters',
     badge: 'Province, City or Tier',
     description:
-      'Reach eligible universities across all of China, or apply filters for specific provinces, cities, C9 League, Tier-1/Tier-2, or your personal university shortlist.',
+      'Reach eligible universities across all of China, or apply filters for specific provinces, cities, tiers, or your own shortlist.',
   },
   {
     id: 'field-adaptation',
     title: 'Adapted to Any Research Major',
     badge: 'All Disciplines',
     description:
-      'Works for Computer Science, Chemistry, Mechanical, Electrical, Civil, Medical, Biotech, Economics, Agriculture, and every CSC scholarship discipline.',
+      'Works across Engineering, Computer Science, Chemistry, Medical, Biotech, Economics, Agriculture, and all CSC fields.',
   },
   {
     id: 'degree-level',
     title: 'PhD, Master’s or Postdoc Focus',
     badge: 'Degree Tailored',
     description:
-      'Tailors academic tone, CV attachment structure, and outreach pitch angles to match Master’s, PhD, or Postdoc supervision requirements.',
+      'Adapts academic tone, CV pairing, and outreach focus to match Master’s, PhD, or Postdoc supervision requirements.',
   },
   {
     id: 'sender-scaling',
-    title: 'Multi-Gmail Account Capacity',
-    badge: '1 to 5+ Accounts',
+    title: 'Managed Daily Pacing',
+    badge: 'Safe Delivery',
     description:
-      'Connects your own Gmail accounts cleanly with safe per-inbox daily limits and natural spacing so deliverability stays high.',
-  },
-  {
-    id: 'png-rescue',
-    title: 'Hidden Image Email Rescue',
-    badge: 'University Portals',
-    description:
-      'Recovers faculty email addresses when Chinese university sites display them inside PNG images instead of plain text.',
+      'Sends outreach at a natural, steady pace during academic office hours to keep inbox placement strong.',
   },
   {
     id: 'pitch-cv',
-    title: 'Custom Pitch Angles & Follow-Up Rules',
-    badge: 'Automated Follow-Up',
+    title: 'Custom Pitch Angles & Follow-Up',
+    badge: 'Automated',
     description:
-      'Writes multiple personalized pitch angles around your papers or projects, sends one Day-7 follow-up, and stops immediately when a professor replies.',
+      'Crafts tailored angles around your projects and handles polite follow-ups while pausing immediately on replies.',
+  },
+  {
+    id: 'early-access',
+    title: 'Global Expansion Early Access',
+    badge: '8 Countries Next',
+    description:
+      'Priority onboarding as South Korea, Italy, Ireland, Turkey, Germany, Japan, Hungary, and UK go live.',
   },
 ];
 
@@ -411,27 +332,27 @@ export const SCHOLARSHIP_REGIONS: ScholarshipRegion[] = [
 
 export const FAQ_ITEMS = [
   {
-    q: 'Does Scholar Scout only target certain Chinese cities or universities?',
-    a: 'No. Scholar Scout covers CSC-eligible universities across all of China. Filtering by province, city, university tier, or specific departments is simply an optional filter you control.',
+    q: 'Does Scholar Scout only target specific Chinese cities?',
+    a: 'No. Scholar Scout covers CSC-eligible universities across all of China. Filtering by province, city, or tier is completely optional.',
   },
   {
-    q: 'Why does an Acceptance Letter matter so much for the CSC Scholarship?',
-    a: 'Securing an official pre-acceptance letter from a Chinese supervisor shows the scholarship committee that a professor wants you in their lab, significantly strengthening your application.',
+    q: 'Why does an Acceptance Letter matter for CSC?',
+    a: 'A pre-acceptance letter from a supervisor shows the scholarship committee that a professor wants you in their lab, strengthening your application.',
   },
   {
-    q: 'What do I actually need to provide to get started?',
-    a: 'You only share your sender email account(s), your academic CV, and your research background or interests. Scholar Scout handles university discovery, faculty extraction, paper reading, email drafting, and timed sending.',
+    q: 'What do I need to share to get started?',
+    a: 'Only your academic CV, your research focus or target degree, and your preferred university scope. We handle the rest.',
   },
   {
-    q: 'How are the emails different from mass templates?',
-    a: 'Each letter is written uniquely for that professor using their recent 2024–2026 research papers from OpenAlex and your matching skills, never copy-pasted, with a strict cap of three professors per department.',
+    q: 'How is this different from generic bulk emails?',
+    a: 'Every email is written individually around the professor’s own work and your matching strengths, never copy-pasted.',
   },
   {
-    q: 'What happens when a professor hides their email as an image on a Chinese website?',
-    a: 'Many university pages render email addresses inside PNG images to block basic scrapers. Scholar Scout detects those profiles and rescues their addresses automatically.',
+    q: 'Which other countries are coming soon?',
+    a: 'South Korea is currently in progress, followed by Italy, Ireland, Turkey, Germany, Japan, Hungary, and the United Kingdom.',
   },
   {
-    q: 'When are emails sent, and what happens if a professor replies?',
-    a: 'Emails go out automatically during China morning hours (08:00–13:30 CST / 05:00–10:30 PKT) while you rest. Once a professor replies, their thread is immediately protected so no follow-up is sent.',
+    q: 'What happens once a professor replies?',
+    a: 'Replied threads are protected immediately so no automated follow-up is ever sent after a supervisor responds.',
   },
 ];

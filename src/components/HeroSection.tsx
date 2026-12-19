@@ -98,8 +98,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectSouthKorea }) 
             transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-lg text-base sm:text-[17px] text-white/80 leading-relaxed font-normal"
           >
-            Share your CV and research focus once. We search universities across China, review
-            professors’ recent papers, and send personalized emails every morning.
+            Share your CV and research focus once. We connect you with matching professors across
+            China and handle personalized outreach from start to reply.
           </motion.p>
 
           <motion.div
